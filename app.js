@@ -135,11 +135,15 @@
       box.append(sec);
     });
 
-    ALBUM.forEach(f => {
+    ALBUM.forEach((f, i) => {
       const fig = el("figure", "polaroid");
       const img = el("img");
       img.src = f.foto; img.alt = f.legenda; img.loading = "lazy";
       fig.append(img, el("figcaption", null, f.legenda));
+      fig.tabIndex = 0;
+      fig.title = "Clique para ampliar";
+      fig.addEventListener("click", () => abreFoto(i));
+      fig.addEventListener("keydown", e => { if (e.key === "Enter") abreFoto(i); });
       $("#albumFotos").append(fig);
     });
 
@@ -258,8 +262,37 @@
     else document.documentElement.requestFullscreen?.();
   }
 
+  /* ---------- foto ampliada (álbum) ---------- */
+  let fotoAtual = 0;
+  function mostraFoto(i) {
+    fotoAtual = (i + ALBUM.length) % ALBUM.length;
+    const f = ALBUM[fotoAtual];
+    const img = $("#ampliadaImg");
+    img.classList.remove("entrar");
+    void img.offsetWidth; // reinicia a animação
+    img.src = f.foto; img.alt = f.legenda;
+    img.classList.add("entrar");
+    $("#ampliadaLegenda").textContent = f.legenda + "  ·  " + (fotoAtual + 1) + " / " + ALBUM.length;
+  }
+  function abreFoto(i) {
+    $("#ampliada").hidden = false;
+    document.body.style.overflow = "hidden";
+    mostraFoto(i);
+    $("#ampFechar").focus();
+  }
+  function fechaFoto() {
+    $("#ampliada").hidden = true;
+    document.body.style.overflow = "";
+  }
+
   /* ---------- eventos ---------- */
   document.addEventListener("keydown", e => {
+    if (!$("#ampliada").hidden) {
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); mostraFoto(fotoAtual + 1); }
+      else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); mostraFoto(fotoAtual - 1); }
+      else if (e.key === "Escape") fechaFoto();
+      return;
+    }
     if ($("#telao").hidden) return;
     if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); mostra(atual + 1); }
     else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); mostra(atual - 1); }
@@ -279,6 +312,10 @@
     $("#telaoFechar").addEventListener("click", fechaTelao);
     $("#telaoTela").addEventListener("click", telaCheia);
     $("#btnSoltar").addEventListener("click", soltaTurma);
+    $("#ampFechar").addEventListener("click", fechaFoto);
+    $("#ampAnt").addEventListener("click", e => { e.stopPropagation(); mostraFoto(fotoAtual - 1); });
+    $("#ampProx").addEventListener("click", e => { e.stopPropagation(); mostraFoto(fotoAtual + 1); });
+    $("#ampliada").addEventListener("click", e => { if (e.target.id === "ampliada" || e.target.id === "ampliadaImg") fechaFoto(); });
 
     // solta a turma quando a despedida aparece pela primeira vez
     let soltou = false;
@@ -289,6 +326,10 @@
     // ?so=<id> mostra só uma seção (útil para capturas de tela)
     const so = new URLSearchParams(location.search).get("so");
     if (so) document.querySelectorAll("header.ceu, section.secao").forEach(x => { if (x.id !== so) x.style.display = "none"; });
+
+    // ?foto=N abre a foto N do álbum ampliada (útil para testes)
+    const qf = new URLSearchParams(location.search).get("foto");
+    if (qf != null) abreFoto(+qf || 0);
 
     // ?telao=N abre direto no modo telão (útil para testes)
     const q = new URLSearchParams(location.search).get("telao");

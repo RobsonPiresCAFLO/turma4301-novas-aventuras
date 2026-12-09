@@ -83,6 +83,15 @@
   <!-- camada dos balões soltos -->
   <div id="camadaBaloes" aria-hidden="true"></div>
 
+  <!-- foto ampliada do álbum -->
+  <div id="ampliada" class="ampliada" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <img id="ampliadaImg" alt="">
+    <p id="ampliadaLegenda" class="manuscrito"></p>
+    <button type="button" class="amp-btn amp-fechar" id="ampFechar" title="Fechar (Esc)">✕</button>
+    <button type="button" class="amp-btn amp-ant" id="ampAnt" title="Anterior (←)">◀</button>
+    <button type="button" class="amp-btn amp-prox" id="ampProx" title="Próxima (→)">▶</button>
+  </div>
+
   <!-- ============ MODO TELÃO ============ -->
   <div id="telao" class="telao" hidden>
     <div class="telao-ceu" aria-hidden="true">
