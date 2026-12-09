@@ -19,7 +19,7 @@ const CARTA = {
 
 const GRUPOS = [
   { n: 1, titulo: "Mulheres na Etnobotânica", sub: "Plataforma web de valorização dos saberes femininos sobre plantas medicinais" },
-  { n: 2, titulo: "Expedição Mistério", sub: "Projeto apresentado na SNCT 2026 (o nome do grupo ainda é segredo!)" },
+  { n: 2, titulo: "Mulheres da Ciência", sub: "Projeto apresentado na SNCT 2026" },
   { n: 3, titulo: "Mulheres que Inspiram", sub: "Quiz interativo sobre mulheres que marcaram a história e a ciência" },
   { n: 4, titulo: "Constelar", sub: "Jogo web para mapear e dar visibilidade a mulheres cientistas" },
   { n: 5, titulo: "Do controle ao conhecimento", sub: "Mulheres que transformaram a ciência e a tecnologia" },
