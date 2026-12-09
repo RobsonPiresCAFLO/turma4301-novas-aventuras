@@ -201,7 +201,7 @@ h1 .t2 {
 
 /* ---------- álbum ---------- */
 .secao-album { background: linear-gradient(180deg, var(--papel), #fde9c9); }
-.album { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.4rem 2rem; }
+.album { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2.4rem 1.8rem; }
 .album .polaroid { transition: transform .3s; }
 .album .polaroid:nth-child(odd) { transform: rotate(-2.5deg); }
 .album .polaroid:nth-child(even) { transform: rotate(2deg); }

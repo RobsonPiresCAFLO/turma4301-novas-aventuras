@@ -101,6 +101,8 @@ const ALUNOS = [
 ];
 
 const ALBUM = [
+  { foto: "fotos/turma/07-pratica-redes.jpg", legenda: "Mão na massa: redes!" },
+  { foto: "fotos/turma/08-laboratorio.jpg", legenda: "Laboratório 1, nossa base" },
   { foto: "fotos/turma/01-turma.jpg", legenda: "A turma reunida" },
   { foto: "fotos/turma/02-snct.jpg", legenda: "SNCT 2026: projetos no ar!" },
   { foto: "fotos/turma/03-snct.jpg", legenda: "Missão cumprida na SNCT" },
