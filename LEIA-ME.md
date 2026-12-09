@@ -6,6 +6,8 @@ O tema é inspirado em balões e numa casinha que voa.
 
 ## Como abrir
 
+- **On-line (GitHub Pages):** https://robsonpirescaflo.github.io/turma4301-novas-aventuras/ (repositório `RobsonPiresCAFLO/turma4301-novas-aventuras`; tem `noindex`, então não aparece em buscadores).
+
 - **Mais simples:** dar dois cliques em `index.html` (funciona direto no navegador, até offline;
   sem internet, as fontes trocam por fontes do sistema).
 - **No Docker do laboratório:** copiar a pasta `homenagem/` para `./http` → `http://localhost/homenagem/`.
