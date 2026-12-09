@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Turma 4301 · Novas Aventuras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- ============ ABERTURA ============ -->
+  <header class="ceu" id="inicio">
+    <div class="nuvens" aria-hidden="true">
+      <span class="nuvem n1"></span><span class="nuvem n2"></span><span class="nuvem n3"></span><span class="nuvem n4"></span>
+    </div>
+    <div class="casa-voando" aria-hidden="true"><div class="casa" data-baloes="46"></div></div>
+
+    <div class="abertura">
+      <p class="selo">IFPI · Campus Floriano · 2024 – 2026</p>
+      <h1><span class="t1">Turma 4301</span><span class="t2">Novas Aventuras</span></h1>
+      <p class="sub">Técnico em Informática Integrado ao Ensino Médio<br>Uma homenagem do Prof. Robson aos aventureiros que agora levantam voo</p>
+      <div class="botoes">
+        <a class="btn btn-sol" href="#carta">🎈 Começar a aventura</a>
+        <button class="btn btn-ceu" id="btnApresentar" type="button">▶ Modo telão</button>
+      </div>
+    </div>
+    <div class="morros" aria-hidden="true"></div>
+  </header>
+
+  <!-- ============ CARTA DO PROFESSOR ============ -->
+  <section id="carta" class="secao secao-carta">
+    <div class="livro">
+      <div class="livro-capa">
+        <p class="livro-rotulo">Livro de Aventuras</p>
+        <figure class="polaroid inclinada-e">
+          <img src="fotos/turma/01-turma.jpg" alt="Foto da turma 4301 reunida" loading="lazy">
+          <figcaption>Turma 4301 ♥</figcaption>
+        </figure>
+        <p class="livro-carimbo">2024 · 2025 · 2026</p>
+      </div>
+      <div class="livro-pagina">
+        <h2 class="manuscrito" id="cartaTitulo"></h2>
+        <div id="cartaTexto" class="carta-texto"></div>
+        <p class="assinatura manuscrito" id="cartaAssinatura"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AVENTUREIROS ============ -->
+  <section id="aventureiros" class="secao secao-aventureiros">
+    <div class="titulo-secao">
+      <h2>Os aventureiros da 4301</h2>
+      <p>Trinta balões, trinta histórias. Cada um com a sua insígnia de explorador.</p>
+    </div>
+    <div id="expedicoes"></div>
+  </section>
+
+  <!-- ============ ÁLBUM ============ -->
+  <section id="album" class="secao secao-album">
+    <div class="titulo-secao">
+      <h2>Momentos da expedição</h2>
+      <p>Algumas páginas do nosso livro de aventuras.</p>
+    </div>
+    <div class="album" id="albumFotos"></div>
+  </section>
+
+  <!-- ============ DESPEDIDA ============ -->
+  <section id="final" class="secao secao-final">
+    <div class="casa-final" aria-hidden="true"><div class="casa" data-baloes="60"></div></div>
+    <div class="final-conteudo">
+      <h2 id="finalTitulo"></h2>
+      <div id="finalTexto" class="final-texto"></div>
+      <p class="assinatura manuscrito" id="finalAssinatura"></p>
+      <button class="btn btn-sol grande" id="btnSoltar" type="button">🎈 Soltar os balões da turma</button>
+    </div>
+    <footer class="rodape">Turma 4301 · Técnico em Informática · IFPI Campus Floriano · 2026</footer>
+  </section>
+
+  <!-- camada dos balões soltos -->
+  <div id="camadaBaloes" aria-hidden="true"></div>
+
+  <!-- ============ MODO TELÃO ============ -->
+  <div id="telao" class="telao" hidden>
+    <div class="telao-ceu" aria-hidden="true">
+      <span class="nuvem n1"></span><span class="nuvem n2"></span><span class="nuvem n3"></span>
+    </div>
+    <div class="telao-slide" id="telaoSlide"></div>
+    <div class="telao-barra">
+      <button type="button" id="telaoAnt" title="Anterior (←)">◀</button>
+      <span id="telaoPos"></span>
+      <button type="button" id="telaoProx" title="Próximo (→ ou espaço)">▶</button>
+      <button type="button" id="telaoTela" title="Tela cheia (F)">⛶</button>
+      <button type="button" id="telaoFechar" title="Fechar (Esc)">✕</button>
+    </div>
+  </div>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Coloque aqui as versões "estilo Pixar" das fotos, com o MESMO nome dos arquivos de
+../estilizadas/ (ex.: 01-aline-aires-quaresma.png ou .jpg).
+O site usa automaticamente a foto desta pasta quando ela existir; se não existir,
+usa a versão de ../estilizadas/. Não é preciso mexer no código.
+Prompt sugerido e cuidados: veja ../../LEIA-ME.md.
